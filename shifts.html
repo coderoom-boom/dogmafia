@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+   <meta name="theme-color" content="#4A4A4A">
+   <title>Shifts - Pawsitivity</title>
+   <link rel="stylesheet" href="shared-styles.css">
+   <style>
+       :root {
+           --main-grey: #4A4A4A;
+           --light-grey: #F5F5F5;
+           --success-green: #A3C1AD;
+           --happy-yellow: #FFD166;
+           --accent-blue: #6B9BD1;
+       }
+
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+       }
+
+       body {
+           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+           background: linear-gradient(135deg, var(--light-grey) 0%, #e8e8e8 100%);
+           color: var(--main-grey);
+           min-height: 100vh;
+           padding: 20px;
+           padding-bottom: 40px;
+       }
+
+       .back-nav {
+           position: fixed;
+           top: 20px;
+           left: 20px;
+           z-index: 100;
+       }
+
+       .btn-back {
+           background: white;
+           border: none;
+           padding: 10px 15px;
+           border-radius: 10px;
+           cursor: pointer;
+           box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+           font-size: 18px;
+           text-decoration: none;
+           color: var(--main-grey);
+           display: inline-flex;
+           align-items: center;
+           gap: 5px;
+       }
+
+       header {
+           text-align: center;
+           margin: 60px 0 30px 0;
+           max-width: 900px;
+           margin-left: auto;
+           margin-right: auto;
+       }
+
+       h1 {
+           font-size: 2.5rem;
+           margin-bottom: 10px;
+       }
+
+       .subtitle {
+           color: #777;
+           font-size: 1.1rem;
+       }
+
+       .container {
+           max-width: 900px;
+           margin: 0 auto;
+       }
+
+       .actions-bar {
+           display: flex;
+           gap: 15px;
+           margin-bottom: 30px;
+           flex-wrap: wrap;
+       }
+
+       .btn-action {
+           flex: 1;
+           min-width: 150px;
+           background: var(--main-grey);
+           color: white;
+           border: none;
+           padding: 12px 20px;
+           border-radius: 12px;
+           font-weight: 600;
+           cursor: pointer;
+           transition: all 0.3s ease;
+       }
+
+       .btn-action:hover {
+           transform: translateY(-2px);
+           box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+       }
+
+       .btn-action.request { background: var(--accent-blue); }
+       .btn-action.release { background: var(--happy-yellow); color: var(--main-grey); }
+       .btn-action.pickup { background: var(--success-green); color: #2d4a3e; }
+
+       .shifts-grid {
+           display: grid;
+           gap: 20px;
+       }
+
+       .shift-card {
+           background: white;
+           padding: 25px;
+           border-radius: 15px;
+           box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+           border-left: 6px solid var(--main-grey);
+       }
+
+       .shift-card.my-shift {
+           border-left-color: var(--success-green);
+           background: linear-gradient(to right, #e8f5e9, white);
+       }
+
+       .shift-card.available {
+           border-left-color: var(--happy-yellow);
+           background: linear-gradient(to right, #fff8e1, white);
+       }
+
+       .shift-header {
+           display: flex;
+           justify-content: space-between;
+           align-items: flex-start;
+           margin-bottom: 15px;
+       }
+
+       .shift-date {
+           font-size: 1.3rem;
+           font-weight: 700;
+           color: var(--main-grey);
+       }
+
+       .shift-badge {
+           padding: 5px 12px;
+           border-radius: 20px;
+           font-size: 0.8rem;
+           font-weight: 600;
+       }
+
+       .shift-badge.mine {
+           background: var(--success-green);
+           color: white;
+       }
+
+       .shift-badge.available {
+           background: var(--happy-yellow);
+           color: var(--main-grey);
+       }
+
+       .shift-time {
+           font-size: 1.1rem;
+           color: #555;
+           margin-bottom: 10px;
+       }
+
+       .shift-details {
+           display: grid;
+           grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+           gap: 10px;
+           margin: 15px 0;
+           padding: 15px;
+           background: #f9f9f9;
+           border-radius: 10px;
+       }
+
+       .shift-detail-item {
+           font-size: 0.9rem;
+       }
+
+       .shift-detail-label {
+           font-weight: 600;
+           color: #777;
+           display: block;
+           margin-bottom: 3px;
+       }
+
+       .shift-actions {
+           display: flex;
+           gap: 10px;
+           margin-top: 15px;
+       }
+
+       .btn-shift {
+           flex: 1;
+           padding: 10px;
+           border: none;
+           border-radius: 8px;
+           font-weight: 600;
+           cursor: pointer;
+           transition: all 0.2s ease;
+       }
+
+       .btn-shift:active {
+           transform: scale(0.98);
+       }
+
+       .btn-release {
+           background: #ffebcc;
+           color: #cc8800;
+       }
+
+       .btn-pickup {
+           background: var(--success-green);
+           color: white;
+       }
+
+       .empty-state {
+           text-align: center;
+           padding: 80px 20px;
+           color: #999;
+       }
+
+       .empty-state-icon {
+           font-size: 4rem;
+           margin-bottom: 20px;
+       }
+
+       /* Modal */
+       .modal {
+           display: none;
+           position: fixed;
+           top: 0;
+           left: 0;
+           width: 100%;
+           height: 100%;
+           background: rgba(0,0,0,0.5);
+           z-index: 1000;
+           justify-content: center;
+           align-items: center;
+       }
+
+       .modal.active {
+           display: flex;
+       }
+
+       .modal-content {
+           background: white;
+           padding: 30px;
+           border-radius: 20px;
+           max-width: 500px;
+           width: 90%;
+       }
+
+       .modal-title {
+           font-size: 1.5rem;
+           font-weight: 700;
+           margin-bottom: 20px;
+       }
+
+       .form-group {
+           margin-bottom: 20px;
+       }
+
+       .form-group label {
+           display: block;
+           font-weight: 600;
+           margin-bottom: 8px;
+       }
+
+       .form-group input,
+       .form-group select,
+       .form-group textarea {
+           width: 100%;
+           padding: 12px;
+           border: 2px solid #e0e0e0;
+           border-radius: 10px;
+           font-size: 1rem;
+       }
+
+       .modal-actions {
+           display: flex;
+           gap: 10px;
+           margin-top: 20px;
+       }
+
+       .btn-cancel {
+           flex: 1;
+           padding: 12px;
+           background: #e0e0e0;
+           border: none;
+           border-radius: 10px;
+           font-weight: 600;
+           cursor: pointer;
+       }
+
+       .btn-submit {
+           flex: 2;
+           padding: 12px;
+           background: var(--main-grey);
+           color: white;
+           border: none;
+           border-radius: 10px;
+           font-weight: 600;
+           cursor: pointer;
+       }
+   </style>
+</head>
+<body>
+   <!-- Cherry Blossoms -->
+   <div class="cherry-blossom-container">
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div>
+   </div>
+
+   <div class="back-nav">
+       <a href="index.html" class="btn-back">â† Menu</a>
+   </div>
+
+   <header>
+       <h1>ðŸ‘¥ Shifts</h1>
+       <p class="subtitle">Who let the dogs out? These folks did! ðŸ•</p>
+   </header>
+
+   <div class="container">
+       <div class="actions-bar">
+           <button class="btn-action request" onclick="openRequestModal()">ðŸ“… Request Time Off</button>
+           <button class="btn-action release" onclick="alert('Select a shift below to release it!')">ðŸ”„ Release Shift</button>
+           <button class="btn-action pickup" onclick="alert('Look for available shifts below to pick up!')">âž• Pick Up Shift</button>
+       </div>
+
+       <div class="shifts-grid" id="shiftsContainer">
+           <!-- Shifts will be loaded here -->
+       </div>
+   </div>
+
+   <!-- Request Time Off Modal -->
+   <div class="modal" id="requestModal">
+       <div class="modal-content">
+           <div class="modal-title">Request Time Off</div>
+           <form id="requestForm">
+               <div class="form-group">
+                   <label>Start Date</label>
+                   <input type="date" id="startDate" required>
+               </div>
+               <div class="form-group">
+                   <label>End Date</label>
+                   <input type="date" id="endDate" required>
+               </div>
+               <div class="form-group">
+                   <label>Reason (Optional)</label>
+                   <textarea id="reason" rows="3" placeholder="Vacation, sick, personal, etc."></textarea>
+               </div>
+               <div class="modal-actions">
+                   <button type="button" class="btn-cancel" onclick="closeRequestModal()">Cancel</button>
+                   <button type="submit" class="btn-submit">Submit Request</button>
+               </div>
+           </form>
+       </div>
+   </div>
+
+   <script>
+       // Sample shift data - in real app this would come from company database
+       let shifts = [
+           {
+               id: 1,
+               date: '2026-02-03',
+               dayName: 'Monday',
+               time: '8:00 AM - 4:00 PM',
+               employee: 'You',
+               position: 'Dog Handler',
+               location: 'Main Facility',
+               isMine: true
+           },
+           {
+               id: 2,
+               date: '2026-02-04',
+               dayName: 'Tuesday',
+               time: '8:00 AM - 4:00 PM',
+               employee: 'You',
+               position: 'Dog Handler',
+               location: 'Main Facility',
+               isMine: true
+           },
+           {
+               id: 3,
+               date: '2026-02-05',
+               dayName: 'Wednesday',
+               time: '12:00 PM - 8:00 PM',
+               employee: 'Available',
+               position: 'Groomer',
+               location: 'Grooming Studio',
+               isMine: false,
+               available: true
+           },
+           {
+               id: 4,
+               date: '2026-02-07',
+               dayName: 'Friday',
+               time: '8:00 AM - 4:00 PM',
+               employee: 'You',
+               position: 'Dog Handler',
+               location: 'Main Facility',
+               isMine: true
+           }
+       ];
+
+       window.onload = renderShifts;
+
+       function renderShifts() {
+           const container = document.getElementById('shiftsContainer');
+           
+           if (shifts.length === 0) {
+               container.innerHTML = `
+                   <div class="empty-state">
+                       <div class="empty-state-icon">ðŸ“…</div>
+                       <h2>No Shifts Scheduled</h2>
+                       <p>Looks like you're off the leash! No shifts to show right now.</p>
+                   </div>
+               `;
+               return;
+           }
+
+           container.innerHTML = '';
+           shifts.forEach(shift => {
+               const card = document.createElement('div');
+               card.className = `shift-card ${shift.isMine ? 'my-shift' : ''} ${shift.available ? 'available' : ''}`;
+               
+               card.innerHTML = `
+                   <div class="shift-header">
+                       <div>
+                           <div class="shift-date">${shift.dayName}, ${formatDate(shift.date)}</div>
+                           <div class="shift-time">ðŸ• ${shift.time}</div>
+                       </div>
+                       <div class="shift-badge ${shift.isMine ? 'mine' : 'available'}">
+                           ${shift.isMine ? 'Your Shift' : 'Available'}
+                       </div>
+                   </div>
+                   
+                   <div class="shift-details">
+                       <div class="shift-detail-item">
+                           <span class="shift-detail-label">Position</span>
+                           ${shift.position}
+                       </div>
+                       <div class="shift-detail-item">
+                           <span class="shift-detail-label">Location</span>
+                           ${shift.location}
+                       </div>
+                       <div class="shift-detail-item">
+                           <span class="shift-detail-label">Assigned To</span>
+                           ${shift.employee}
+                       </div>
+                   </div>
+                   
+                   ${shift.isMine ? `
+                       <div class="shift-actions">
+                           <button class="btn-shift btn-release" onclick="releaseShift(${shift.id})">Release Shift</button>
+                       </div>
+                   ` : shift.available ? `
+                       <div class="shift-actions">
+                           <button class="btn-shift btn-pickup" onclick="pickupShift(${shift.id})">Pick Up Shift</button>
+                       </div>
+                   ` : ''}
+               `;
+               
+               container.appendChild(card);
+           });
+       }
+
+       function formatDate(dateString) {
+           const date = new Date(dateString);
+           return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+       }
+
+       function openRequestModal() {
+           document.getElementById('requestModal').classList.add('active');
+       }
+
+       function closeRequestModal() {
+           document.getElementById('requestModal').classList.remove('active');
+           document.getElementById('requestForm').reset();
+       }
+
+       document.getElementById('requestForm').onsubmit = function(e) {
+           e.preventDefault();
+           const startDate = document.getElementById('startDate').value;
+           const endDate = document.getElementById('endDate').value;
+           const reason = document.getElementById('reason').value;
+           
+           alert(`🐾 Time-off request submitted!\nDates: ${startDate} to ${endDate}\nReason: ${reason || 'Not specified'}\n\nYour manager will be barking back soon!`);
+           closeRequestModal();
+       };
+
+       function releaseShift(id) {
+           if (confirm('Are you sure you want to release this shift? Other team members will be able to pick it up!')) {
+               const shift = shifts.find(s => s.id === id);
+               shift.isMine = false;
+               shift.available = true;
+               shift.employee = 'Available';
+               renderShifts();
+               alert('ðŸ”„ Shift released! Your teammates can now fetch this shift!');
+           }
+       }
+
+       function pickupShift(id) {
+           if (confirm('Ready to pick up this shift? This is paws-itively happening!')) {
+               const shift = shifts.find(s => s.id === id);
+               shift.isMine = true;
+               shift.available = false;
+               shift.employee = 'You';
+               renderShifts();
+               alert('âœ… Shift picked up! Good dog! 🦴');
+           }
+       }
+   </script>
+</body>
+</html>

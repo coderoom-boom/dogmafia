@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+   <meta name="theme-color" content="#4A4A4A">
+   <title>Media - Pawsitivity</title>
+   <link rel="stylesheet" href="shared-styles.css">
+   <style>
+       :root { --main-grey: #4A4A4A; --light-grey: #F5F5F5; --success-green: #A3C1AD; }
+       * { margin: 0; padding: 0; box-sizing: border-box; }
+       body {
+           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+           background: linear-gradient(135deg, var(--light-grey) 0%, #e8e8e8 100%);
+           color: var(--main-grey);
+           min-height: 100vh;
+           padding: 20px;
+       }
+       .back-nav { position: fixed; top: 20px; left: 20px; z-index: 100; }
+       .btn-back {
+           background: white; border: none; padding: 10px 15px; border-radius: 10px;
+           cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 18px;
+           text-decoration: none; color: var(--main-grey); display: inline-flex;
+           align-items: center; gap: 5px;
+       }
+       header { text-align: center; margin: 60px 0 30px 0; max-width: 1100px; margin-left: auto; margin-right: auto; }
+       h1 { font-size: 2.5rem; margin-bottom: 10px; }
+       .subtitle { color: #777; font-size: 1.1rem; }
+       .container { max-width: 1100px; margin: 0 auto; }
+       .upload-btn {
+           background: var(--success-green); color: white; border: none;
+           padding: 15px 30px; border-radius: 12px; font-weight: 600;
+           cursor: pointer; margin-bottom: 30px; display: flex; align-items: center;
+           gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-size: 1.1rem;
+       }
+       .section-title { font-size: 1.5rem; font-weight: 700; margin: 30px 0 20px 0; }
+       .photo-grid {
+           display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+           gap: 20px;
+       }
+       .photo-card {
+           background: white; border-radius: 15px; overflow: hidden;
+           box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s ease;
+       }
+       .photo-card:hover { transform: translateY(-5px); }
+       .photo-img {
+           width: 100%; height: 250px; object-fit: cover; background: linear-gradient(135deg, #e0e0e0, #f5f5f5);
+           display: flex; align-items: center; justify-content: center; font-size: 4rem;
+       }
+       .photo-info {
+           padding: 15px;
+       }
+       .photo-title {
+           font-weight: 600; margin-bottom: 5px; font-size: 1rem;
+       }
+       .photo-meta {
+           display: flex; justify-content: space-between; align-items: center;
+           color: #777; font-size: 0.9rem; margin-top: 10px;
+       }
+       .like-btn {
+           background: none; border: none; cursor: pointer; font-size: 1.2rem;
+           display: flex; align-items: center; gap: 5px;
+       }
+       .like-btn.liked { color: #ff6b6b; }
+   </style>
+</head>
+<body>
+   <div class="cherry-blossom-container">
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+   </div>
+   <div class="back-nav">
+       <a href="index.html" class="btn-back">â† Menu</a>
+   </div>
+   <header>
+       <h1>ðŸ“¸ Media</h1>
+       <p class="subtitle">Picture paw-fect moments! Say cheese! ðŸ§€</p>
+   </header>
+   <div class="container">
+       <button class="upload-btn" onclick="uploadPhoto()">ðŸ“¤ Upload Photo</button>
+       
+       <div class="section-title">ðŸ”¥ Top Liked Photos</div>
+       <div class="photo-grid">
+           <div class="photo-card">
+               <div class="photo-img">ðŸ•</div>
+               <div class="photo-info">
+                   <div class="photo-title">Max's First Day!</div>
+                   <div class="photo-meta">
+                       <span>Posted by Sarah</span>
+                       <button class="like-btn liked" onclick="toggleLike(this)">
+                           â¤ï¸ <span>42</span>
+                       </button>
+                   </div>
+               </div>
+           </div>
+           <div class="photo-card">
+               <div class="photo-img">ðŸ©</div>
+               <div class="photo-info">
+                   <div class="photo-title">Bella After Grooming</div>
+                   <div class="photo-meta">
+                       <span>Posted by Mike</span>
+                       <button class="like-btn" onclick="toggleLike(this)">
+                           ðŸ¤ <span>38</span>
+                       </button>
+                   </div>
+               </div>
+           </div>
+           <div class="photo-card">
+               <div class="photo-img">ðŸ¦®</div>
+               <div class="photo-info">
+                   <div class="photo-title">Training Success!</div>
+                   <div class="photo-meta">
+                       <span>Posted by Jenny</span>
+                       <button class="like-btn" onclick="toggleLike(this)">
+                           ðŸ¤ <span>35</span>
+                       </button>
+                   </div>
+               </div>
+           </div>
+           <div class="photo-card">
+               <div class="photo-img">ðŸ¶</div>
+               <div class="photo-info">
+                   <div class="photo-title">Playtime Fun</div>
+                   <div class="photo-meta">
+                       <span>Posted by Alex</span>
+                       <button class="like-btn" onclick="toggleLike(this)">
+                           ðŸ¤ <span>31</span>
+                       </button>
+                   </div>
+               </div>
+           </div>
+           <div class="photo-card">
+               <div class="photo-img">ðŸ•â€ðŸ¦º</div>
+               <div class="photo-info">
+                   <div class="photo-title">Good Boy Charlie</div>
+                   <div class="photo-meta">
+                       <span>Posted by Lisa</span>
+                       <button class="like-btn" onclick="toggleLike(this)">
+                           ðŸ¤ <span>28</span>
+                       </button>
+                   </div>
+               </div>
+           </div>
+           <div class="photo-card">
+               <div class="photo-img">🐾</div>
+               <div class="photo-info">
+                   <div class="photo-title">Paw Print Art</div>
+                   <div class="photo-meta">
+                       <span>Posted by Tom</span>
+                       <button class="like-btn" onclick="toggleLike(this)">
+                           ðŸ¤ <span>25</span>
+                       </button>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+   <script>
+       function uploadPhoto() {
+           alert('ðŸ“¸ Upload Photo:\n\nThis would open your camera or photo gallery to upload a new photo!\n\nFeatures coming soon:\n- Take photo with camera\n- Select from gallery\n- Add caption and tags\n- Share with your team');
+       }
+       
+       function toggleLike(btn) {
+           btn.classList.toggle('liked');
+           const likeCount = btn.querySelector('span');
+           let count = parseInt(likeCount.textContent);
+           
+           if (btn.classList.contains('liked')) {
+               count++;
+               btn.innerHTML = `â¤ï¸ <span>${count}</span>`;
+           } else {
+               count--;
+               btn.innerHTML = `ðŸ¤ <span>${count}</span>`;
+           }
+       }
+   </script>
+</body>
+</html>

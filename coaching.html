@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+   <meta name="theme-color" content="#4A4A4A">
+   <title>Coaching - Pawsitivity</title>
+   <link rel="stylesheet" href="shared-styles.css">
+   <style>
+       :root { --main-grey: #4A4A4A; --light-grey: #F5F5F5; --success-green: #A3C1AD; --accent-blue: #6B9BD1; }
+       * { margin: 0; padding: 0; box-sizing: border-box; }
+       body {
+           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+           background: linear-gradient(135deg, var(--light-grey) 0%, #e8e8e8 100%);
+           color: var(--main-grey);
+           min-height: 100vh;
+           padding: 20px;
+       }
+       .back-nav { position: fixed; top: 20px; left: 20px; z-index: 100; }
+       .btn-back {
+           background: white; border: none; padding: 10px 15px; border-radius: 10px;
+           cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-size: 18px;
+           text-decoration: none; color: var(--main-grey); display: inline-flex;
+           align-items: center; gap: 5px;
+       }
+       header { text-align: center; margin: 60px 0 30px 0; max-width: 900px; margin-left: auto; margin-right: auto; }
+       h1 { font-size: 2.5rem; margin-bottom: 10px; }
+       .subtitle { color: #777; font-size: 1.1rem; margin-bottom: 40px; }
+       .container { max-width: 900px; margin: 0 auto; }
+       .section-title { font-size: 1.5rem; font-weight: 700; margin: 30px 0 20px 0; }
+       .trainer-btn {
+           width: 100%; background: var(--accent-blue); color: white; border: none;
+           padding: 20px; border-radius: 15px; font-size: 1.2rem; font-weight: 600;
+           cursor: pointer; margin-bottom: 40px; box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+           display: flex; align-items: center; justify-content: center; gap: 15px;
+       }
+       .trainer-btn:hover { transform: translateY(-3px); }
+       .video-grid {
+           display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+           gap: 20px;
+       }
+       .video-card {
+           background: white; border-radius: 15px; overflow: hidden;
+           box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer;
+           transition: transform 0.3s ease;
+       }
+       .video-card:hover { transform: translateY(-5px); }
+       .video-thumbnail {
+           width: 100%; height: 180px; background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+           display: flex; align-items: center; justify-content: center; font-size: 4rem;
+           position: relative;
+       }
+       .play-icon {
+           position: absolute; font-size: 3rem; color: white; opacity: 0.9;
+       }
+       .video-info {
+           padding: 15px;
+       }
+       .video-title {
+           font-weight: 600; margin-bottom: 8px; font-size: 1rem;
+       }
+       .video-desc {
+           font-size: 0.85rem; color: #666; line-height: 1.4;
+       }
+       .video-duration {
+           display: inline-block; background: var(--success-green); color: white;
+           padding: 4px 10px; border-radius: 12px; font-size: 0.75rem;
+           font-weight: 600; margin-top: 10px;
+       }
+   </style>
+</head>
+<body>
+   <div class="cherry-blossom-container">
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+       <div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div><div class="petal">ðŸŒ¸</div>
+   </div>
+   <div class="back-nav">
+       <a href="index.html" class="btn-back">â† Menu</a>
+   </div>
+   <header>
+       <h1>ðŸŽ“ Coaching</h1>
+       <p class="subtitle">Teaching old dogs new tricks (and young ones too)! 🐾</p>
+   </header>
+   <div class="container">
+       <button class="trainer-btn" onclick="talkToTrainer()">
+           ðŸ’¬ Talk with a Trainer
+           <span style="font-size: 0.9rem; opacity: 0.9;">(Coming Soon!)</span>
+       </button>
+       
+       <div class="section-title">ðŸŽ¬ Training Videos</div>
+       <div class="video-grid">
+           <div class="video-card" onclick="openVideo('https://youtube.com/watch?v=basic-commands')">
+               <div class="video-thumbnail">
+                   ðŸ•
+                   <div class="play-icon">â–¶ï¸</div>
+               </div>
+               <div class="video-info">
+                   <div class="video-title">Basic Commands Training</div>
+                   <div class="video-desc">Learn sit, stay, come, and down commands</div>
+                   <span class="video-duration">â±ï¸ 12:45</span>
+               </div>
+           </div>
+           
+           <div class="video-card" onclick="openVideo('https://youtube.com/watch?v=leash-training')">
+               <div class="video-thumbnail" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                   ðŸ¦®
+                   <div class="play-icon">â–¶ï¸</div>
+               </div>
+               <div class="video-info">
+                   <div class="video-title">Leash Training Mastery</div>
+                   <div class="video-desc">Stop pulling and walk like a pro</div>
+                   <span class="video-duration">â±ï¸ 15:20</span>
+               </div>
+           </div>
+           
+           <div class="video-card" onclick="openVideo('https://youtube.com/watch?v=crate-training')">
+               <div class="video-thumbnail" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                   ðŸ 
+                   <div class="play-icon">â–¶ï¸</div>
+               </div>
+               <div class="video-info">
+                   <div class="video-title">Crate Training 101</div>
+                   <div class="video-desc">Make the crate a happy place</div>
+                   <span class="video-duration">â±ï¸ 10:30</span>
+               </div>
+           </div>
+           
+           <div class="video-card" onclick="openVideo('https://youtube.com/watch?v=separation-anxiety')">
+               <div class="video-thumbnail" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                   ðŸ’”
+                   <div class="play-icon">â–¶ï¸</div>
+               </div>
+               <div class="video-info">
+                   <div class="video-title">Separation Anxiety Solutions</div>
+                   <div class="video-desc">Help your dog feel calm when alone</div>
+                   <span class="video-duration">â±ï¸ 18:15</span>
+               </div>
+           </div>
+           
+           <div class="video-card" onclick="openVideo('https://youtube.com/watch?v=socialization')">
+               <div class="video-thumbnail" style="background: linear-gradient(135deg, #84fab0, #8fd3f4);">
+                   🐾
+                   <div class="play-icon">â–¶ï¸</div>
+               </div>
+               <div class="video-info">
+                   <div class="video-title">Puppy Socialization Guide</div>
+                   <div class="video-desc">Build confidence with other dogs and people</div>
+                   <span class="video-duration">â±ï¸ 14:50</span>
+               </div>
+           </div>
+           
+           <div class="video-card" onclick="openVideo('https://youtube.com/watch?v=recall-training')">
+               <div class="video-thumbnail" style="background: linear-gradient(135deg, #d299c2, #fef9d7);">
+                   ðŸ“¢
+                   <div class="play-icon">â–¶ï¸</div>
+               </div>
+               <div class="video-info">
+                   <div class="video-title">Perfect Recall Training</div>
+                   <div class="video-desc">Get your dog to come every time</div>
+                   <span class="video-duration">â±ï¸ 16:40</span>
+               </div>
+           </div>
+       </div>
+   </div>
+   <script>
+       function openVideo(url) {
+           alert(`ðŸŽ¬ Opening Training Video!\n\nThis would open:\n${url}\n\nIn the full version, this will link directly to YouTube training videos!`);
+       }
+       
+       function talkToTrainer() {
+           alert('ðŸ’¬ Talk with a Professional Trainer\n\nComing Soon!\n\nConnect with certified dog trainers for:\n- Personalized advice\n- Behavior assessments\n- One-on-one consultations\n- Training plan development\n\nStay tuned for this paw-some feature! 🐾');
+       }
+   </script>
+</body>
+</html>
